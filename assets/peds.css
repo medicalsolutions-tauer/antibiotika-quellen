@@ -1,0 +1,103 @@
+.pedscalc{margin:2rem 0 3rem;border:1px solid #c9ddd1;border-radius:20px;overflow:hidden;background:#fff;scroll-margin-top:1rem}
+.peds-head{background:#e8f3ec;padding:1.55rem 1.65rem;color:#153a31}
+.peds-head p:last-child{margin-bottom:0}
+.pedscalc>div:not(.peds-head),.peds-reference,.peds-local,.pedscalc>noscript{margin:1.2rem 1.65rem}
+.peds-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+.peds-grid label{display:grid;gap:.28rem;font-weight:650;min-width:0}
+.peds-grid input,.peds-grid select{min-width:0;max-width:100%;width:100%;padding:.55rem .65rem;background:#fff;border:1px solid #9db4a9;border-radius:8px;font-size:1rem;color:#17392c}
+.peds-check{display:flex;align-items:flex-start;gap:.55rem;margin:1.1rem 0;line-height:1.45}
+.peds-check input{flex:0 0 auto;margin-top:.32rem;accent-color:#196048}
+.peds-actions,.peds-links{display:flex;flex-wrap:wrap;gap:.55rem 1rem;margin:.75rem 0}
+.peds-actions button,.peds-jump{display:inline-block;background:#1a5a46;color:#fff;border:1px solid #1a5a46;padding:.6rem .8rem;border-radius:9px;font-weight:650;text-decoration:none}
+.peds-actions button+button{background:white;color:#1a5a46}
+.peds-note,.peds-local{color:#394e44;font-size:.95rem}
+.peds-result:not(:empty){border-radius:12px;background:#edf5ef;padding:1rem;margin-top:.95rem;color:#17392c}
+.peds-result[data-error="yes"]{background:#fff1e8;color:#702d15}
+.peds-result h3{margin:0 0 .45rem}.peds-result p{margin:.35rem 0}
+.peds-reference summary{cursor:pointer;font-weight:650}.peds-scroll{overflow:auto}
+.peds-scroll table{border-collapse:collapse;width:100%;text-align:left}
+.peds-scroll th,.peds-scroll td{padding:.5rem;border-bottom:1px solid #d5e5db;vertical-align:top}
+
+@media(max-width:600px){.peds-grid{grid-template-columns:1fr}.peds-head{padding:1.1rem}.pedscalc>div:not(.peds-head),.peds-reference,.peds-local,.pedscalc>noscript{margin:1rem}.peds-actions button{min-height:44px}}
+.castrop-static{margin:1.75rem 1.65rem;scroll-margin-top:1rem}
+.castrop-warning{padding:.8rem 1rem;background:#fff2df;border-left:4px solid #8a4c18;border-radius:6px;color:#562a12}
+.castrop-drug{margin:.65rem 0;border:1px solid #d5e5db;border-radius:10px;overflow:hidden}
+.castrop-drug summary{cursor:pointer;background:#edf5ef;padding:.7rem .75rem;min-height:44px;font-weight:650}
+.castrop-drug dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.3rem .6rem;padding:.1rem .75rem}
+.castrop-drug dt{font-weight:650}.castrop-drug dd{margin:0;overflow-wrap:anywhere}
+.castrop-drug table{width:100%;text-align:left;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.castrop-drug th,.castrop-drug td{border-top:1px solid #d5e5db;padding:.4rem .55rem;vertical-align:top}
+.castrop-drug td:nth-child(2){white-space:nowrap}
+.castrop-drug tr:nth-child(even){background:#f6faf7}
+.pedscalc .peds-local a{font-weight:650}
+@media(max-width:600px){.castrop-static{margin:1.2rem 1rem}.castrop-drug th,.castrop-drug td{padding:.38rem .35rem}.castrop-drug td:last-child{overflow-wrap:anywhere}}
+.peds-anchor{display:block;height:0;scroll-margin-top:.75rem}
+.peds-scope{font-weight:600;color:#394e44}
+.castrop-check{margin:.75rem;padding:.75rem;background:#edf5ef;border-left:3px solid #447963;border-radius:6px;overflow-wrap:anywhere}
+.castrop-check h4{margin:0}.castrop-check p,.castrop-check ul{margin:.45rem 0}.castrop-check ul{padding-left:1.15rem}
+
+.sitebar .brand {color:white;text-decoration:none;font-size:1.04rem}
+.child-menu {position:relative}
+.child-menu summary {display:flex;align-items:center;gap:.55rem;min-height:44px;padding:.3rem .85rem;border:1px solid #6d9084;border-radius:.5rem;cursor:pointer;font-weight:650;list-style:none}
+.child-menu summary::-webkit-details-marker {display:none}
+.child-menu summary::after {content:"";width:.47rem;height:.47rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-.1rem) rotate(45deg)}
+.child-menu[open] summary::after {transform:translateY(.12rem) rotate(225deg)}
+.child-menu summary:focus-visible {outline:3px solid #c8ec95;outline-offset:3px}
+.child-menu.is-current summary,.child-menu[open] summary {background:#235947;border-color:#a1c9b0}
+.child-menu-links {position:absolute;z-index:5;right:0;top:calc(100% + .35rem);min-width:13rem;max-width:90vw;padding:.35rem;border:1px solid #bdcec5;border-radius:.65rem;background:white;box-shadow:0 .4rem 1.4rem #09281c26}
+.sitebar .child-menu-links a {display:flex;color:#164b39;padding:.35rem .7rem;text-decoration:none;border-radius:.35rem}
+.child-menu-links a:is(:hover,:focus-visible,[aria-current]) {background:#e8f3ec}
+.child-tabs {display:flex;flex-wrap:wrap;gap:.25rem .4rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.child-tabs a {display:inline-flex;align-items:center;min-height:44px;padding:.35rem .8rem;border-radius:.45rem;color:var(--green);font-weight:650;text-decoration:none}
+.child-tabs a:is(:hover,:focus-visible,[aria-current]) {background:#dcece1}
+.child-tabs a[aria-current] {box-shadow:inset 0 -3px #266449}
+.child-page {margin:1.5rem 0 2.5rem;padding:clamp(1rem,3vw,2rem);border:1px solid var(--line);border-radius:1rem;background:white}
+.child-page h3 {margin:1.4rem 0 .45rem;font-size:1.23rem}
+.child-page h4 {margin:0;color:#315b4b}
+.child-page p {margin:.55rem 0;max-width:80ch}
+.child-condition {margin:.85rem 0;padding:.75rem .85rem .25rem;background:#f4f8f5;border-radius:.55rem}
+.child-cases,.child-chapters,.child-sources {margin:.3rem 0;padding:0;list-style:none}
+.child-cases li {display:flex;justify-content:space-between;align-items:center;gap:.35rem 1rem;border-top:1px solid #dfeae3}
+.child-cases a,.child-chapters a,.child-sources a {display:inline-flex;align-items:center;min-height:44px}
+.child-cases .case-calc {flex-shrink:0;font-size:.92rem;font-weight:650}
+.child-page .peds-scroll {margin:1rem 0}
+.child-page .peds-scroll th small {display:block;font-weight:450;color:var(--muted)}
+.child-page .castrop-static {margin:2rem 0 0;padding-top:.7rem;border-top:1px solid var(--line)}
+.castrop-drug {min-width:0;overflow-x:auto}
+.archive-links {padding:.4rem .8rem}
+.peds-mode {display:flex;flex-wrap:wrap;gap:.2rem 1.5rem;margin:0 0 1rem;padding:0;border:0}
+.peds-mode legend {font-weight:700}
+.peds-mode label {display:inline-flex;align-items:center;gap:.4rem;min-height:44px}
+.peds-mode input {accent-color:#196048}
+.peds-age-field {display:flex;gap:.5rem}
+.peds-grid #peds-age {flex:1}
+.peds-grid #peds-age-unit {max-width:7rem}
+.peds-note,.peds-context {margin:.75rem 0}
+.peds-note:empty {display:none}
+.child-page :focus-visible,.pedscalc :focus-visible {outline:3px solid #1976c1;outline-offset:2px}
+.child-page h2:focus,.peds-head h2:focus {outline:0}
+[data-view] #pruefstand {display:none}
+@media (max-width:600px){
+  .child-page {padding:1rem}
+  .child-tabs {gap:0}
+  .child-tabs a {padding-inline:.6rem;font-size:.94rem}
+  .child-cases li {flex-wrap:wrap;gap:0 .75rem;padding-block:.3rem}
+  .child-cases li>a:first-child {flex:1 1 11rem}
+  .child-page .peds-scroll table {min-width:39rem}
+}
+.peds-age-control {display:grid;align-content:start;gap:.28rem;min-width:0}
+.peds-age-control small {font-size:.875rem;color:var(--muted)}
+#archive-lookup {margin:1rem 0;padding:.85rem 1rem;border-radius:.5rem;background:#edf5ef}
+#archive-lookup label {display:block;font-weight:650;margin-bottom:.3rem}
+#archive-weight {max-width:9rem;padding:.5rem .65rem;font:inherit;border:1px solid #9db4a9;border-radius:.5rem}
+#archive-match:empty {display:none}
+.castrop-drug tr.weight-match th,.castrop-drug tr.weight-match td {background:#fff0c1}
+
+.peds-crosslink{margin:1rem 0 1.15rem;padding:.9rem 1rem;border:1px solid #cae0d7;border-inline-start:4px solid #39836d;border-radius:.75rem;background:#edf7f3;color:#193e34}
+.peds-crosslink p{margin:0 0 .45rem}
+.peds-crosslink .peds-crosslink-title{font-size:1.08rem}
+.peds-crosslink ul{margin:.25rem 0 0;padding-inline-start:1.15rem}
+.peds-crosslink li{margin:.35rem 0}
+.peds-crosslink a{display:inline-block;padding:.28rem .12rem;color:#134c3d;text-decoration:underline;text-underline-offset:.18em}
+.peds-crosslink .peds-source-link{margin-inline-start:.35rem;font-size:.9em}
+body[data-view=entry] .topic-body>.peds-crosslink{display:none}
