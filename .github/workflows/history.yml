@@ -56,3 +56,38 @@ jobs:
               raise SystemExit('Manuelle Bewertung erforderlich. Keine Fundinhalte im Protokoll.')
           PY
           test "$status" = 0
+      - name: Lokale Ressourcen und Einstellungen des Kompasses prüfen
+        shell: bash
+        run: |
+          set -euo pipefail
+          for script in assets/*.js; do node --check "$script"; done
+          python3 -I - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          import base64,hashlib
+          class Markup(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.registered=set()
+                  self.csp=False
+              def handle_starttag(self,tag,items):
+                  attrs=dict(items)
+                  assert not any(key.startswith('on') for key in attrs)
+                  if tag=='meta' and attrs.get('http-equiv')=='Content-Security-Policy':
+                      directives=set(s.strip() for s in attrs['content'].split(';'))
+                      assert {"default-src 'none'", "script-src 'self'", "script-src-attr 'none'", "base-uri 'none'", "form-action 'none'", "connect-src 'none'"}<=directives
+                      self.csp=True
+                  if tag=='script' or (tag=='link' and attrs.get('rel')=='stylesheet'):
+                      file=attrs.get('src') or attrs.get('href')
+                      assert self.csp and file in paths and file not in self.registered
+                      self.registered.add(file)
+                      expected=base64.b64encode(hashlib.sha384(Path(file).read_bytes()).digest()).decode()
+                      assert attrs.get('integrity')=='sha384-'+expected
+          paths={'assets/'+x for x in ('peds.js','peds-data.js','search.js','spirometry.js','studio.css','asthma.css','peds.css')}
+          html=Markup()
+          html.feed(Path('index.html').read_text(encoding='utf-8'))
+          assert html.registered==paths
+          assert not any(f.is_symlink() for f in Path('assets').rglob('*'))
+          assert all(not f.is_file() or f.as_posix() in paths or f.suffix=='.webp' for f in Path('assets').rglob('*'))
+          print('Alle 7 lokalen Ressourcen und die Browserregeln sind geprüft.')
+          PY
