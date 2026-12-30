@@ -1,0 +1,58 @@
+name: Versionsverlauf prüfen
+on:
+  push:
+    branches: [main, 'schutz/pruefung-20-20261230']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: history-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Alle erreichbaren Zweige und Tags ohne Ausgabe von Fundstellen prüfen
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          dir="$(mktemp -d "$RUNNER_TEMP/prüfung.XXXXXXXX")"
+          trap 'rm -rf -- "$dir"' EXIT
+          test "$(git rev-parse --is-shallow-repository)" = false
+          echo "Erreichbare Commits: $(git rev-list --all --count)"
+          curl --proto '=https' --proto-redir '=https' --fail --silent --show-error --location --retry 2 --max-time 120 \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz -o "$dir/tool.tgz"
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $dir/tool.tgz" | sha256sum --check --status
+          tar -xzf "$dir/tool.tgz" -C "$dir" gitleaks
+          printf '[extend]\nuseDefault = true\n' > "$dir/rules.toml"
+          : > "$dir/empty"
+          status=0
+          "$dir/gitleaks" git --log-opts="--all --full-history" --config="$dir/rules.toml" --gitleaks-ignore-path="$dir/empty" \
+            --redact=100 --no-banner --ignore-gitleaks-allow --exit-code 23 --report-format json --report-path "$dir/report.json" . \
+            >"$dir/result" 2>&1 || status=$?
+          if [[ "$status" != 0 && "$status" != 23 ]]; then
+            echo '::error::Verlaufsprüfung unvollständig.'
+            exit 1
+          fi
+          python3 -I - "$dir/report.json" <<'PY'
+          import json,sys,collections,re
+          with open(sys.argv[1]) as handle:
+              data = json.load(handle)
+          if not isinstance(data,list):
+              raise SystemExit('Ungültiger Prüfnachweis')
+          print('Prüfhinweise insgesamt:',len(data))
+          if data:
+              for rule,n in collections.Counter(x.get('RuleID','') for x in data).items():
+                  if re.fullmatch('[a-z0-9-]{1,60}',rule):
+                      print(rule,n)
+              raise SystemExit('Manuelle Bewertung erforderlich. Keine Fundinhalte im Protokoll.')
+          PY
+          test "$status" = 0
