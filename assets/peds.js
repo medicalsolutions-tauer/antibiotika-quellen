@@ -201,4 +201,26 @@
   get('ui').hidden = false;
   route();
   window.addEventListener('hashchange', route);
+  // Only count input sections. Never indicate therapeutic suitability or confirm for the reader.
+  function showInputProgress(){
+    const panel=get('progress');
+    if(!panel)return;
+    const row=selectedScheme(), months=enteredMonths(), mass=decimal(kg.value);
+    const validCase=!!row && (mode==='drug'?row.label:row.condition)===first.value;
+    const strength=validCase && row.products.some(([value])=>String(value)===product.value);
+    const inRange=validCase && Number.isInteger(months) && months>=row.minAge && months<row.maxAge &&
+      mass>=row.minKg && mass<row.maxKg && (!row.rateRange ||
+      (decimal(rate.value)>=row.rateRange[0] && decimal(rate.value)<=row.rateRange[1]));
+    const missing=[['Lernfall auswählen',validCase],['Wirkstärke auswählen',strength],
+      ['Falldaten prüfen',inRange],['Voraussetzungen prüfen',confirm.checked]].filter(([,ok])=>!ok);
+    const label=panel.querySelector('strong'),bar=panel.querySelector('progress');
+    bar.value=4-missing.length;
+    const text=missing.length?'Noch '+missing.length+(missing.length===1?' Abschnitt':' Abschnitte')+' · '+missing[0][0]:'Eingaben vollständig · Lernbeispiel';
+    if(label.textContent!==text)label.textContent=text;
+    panel.hidden=false;
+  }
+  for(const name of ['change','input'])get('ui').addEventListener(name,showInputProgress);
+  for(const name of ['hashchange','pageshow'])window.addEventListener(name,showInputProgress);
+  for(const name of ['clear','go'])get(name).addEventListener('click',showInputProgress);
+  showInputProgress();
 })();

@@ -43,6 +43,27 @@
  if(!form)return;
  const result=find('result'),list=find('result-metrics');
  const clear=()=>{result.hidden=true;list.replaceChildren();find('result-title').textContent='';find('result-body').textContent='';};
+ // Display only the state of the required inputs. Do not evaluate any result here.
+ function inputProgress(){
+   const panel=find('progress');
+   if(!panel)return;
+   const group=find('age').value;
+   panel.hidden=group==='young';
+   if(panel.hidden)return;
+   const fev=num(find('fev').value,15), fvc=num(find('fvc').value,15);
+   const fields=[['Altersgruppe wählen',['adult','school'].includes(group)],
+     ['Messqualität prüfen',find('quality').checked],
+     ['Messwerte prüfen',fev!==null && fvc!==null && fev<=fvc],
+     ['Normgrenzen prüfen',num(find('ratio').value,100)>=1 && num(find('fvc-lln').value,15)!==null]];
+   const pending=fields.filter(([,ok])=>!ok), label=panel.querySelector('strong');
+   const text=pending.length?'Noch '+pending.length+(pending.length===1?' Abschnitt':' Abschnitte')+' · '+pending[0][0]:'Pflichtangaben ausgefüllt · Werte prüfen';
+   if(label.textContent!==text)label.textContent=text;
+   panel.querySelector('progress').value=fields.length-pending.length;
+ }
+ for (const event of ['input','change']) form.addEventListener(event,inputProgress);
+ form.addEventListener('reset',()=>setTimeout(inputProgress,0));
+ window.addEventListener('pageshow',inputProgress);
+ inputProgress();
  form.addEventListener('reset',clear);
  form.addEventListener('input',clear);
  form.addEventListener('submit',e=>{

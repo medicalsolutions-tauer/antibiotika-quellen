@@ -101,3 +101,12 @@
 .peds-crosslink a{display:inline-block;padding:.28rem .12rem;color:#134c3d;text-decoration:underline;text-underline-offset:.18em}
 .peds-crosslink .peds-source-link{margin-inline-start:.35rem;font-size:.9em}
 body[data-view=entry] .topic-body>.peds-crosslink{display:none}
+
+.peds-progress{margin:0 0 1rem;min-width:0;color:#23496d;font-size:.9rem;line-height:1.45;overflow-wrap:anywhere}
+.peds-progress strong{font:inherit;font-weight:650}.peds-progress progress{display:block;width:100%;height:.5rem;border:0;border-radius:1rem;background:#dfe6e4;color:#23496d;accent-color:#23496d;overflow:hidden;margin:.45rem 0 0;appearance:none}
+.peds-progress progress::-webkit-progress-bar{background:#dfe6e4}
+.peds-progress progress::-webkit-progress-value{background:#23496d;border-radius:1rem}
+.peds-progress progress::-moz-progress-bar{background:#23496d}
+@media print{.peds-progress{display:none!important}}
+@media(forced-colors:active){.peds-progress progress{appearance:auto}}
+
