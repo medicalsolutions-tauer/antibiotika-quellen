@@ -51,6 +51,31 @@
 .child-tabs a {display:inline-flex;align-items:center;min-height:44px;padding:.35rem .8rem;border-radius:.45rem;color:var(--green);font-weight:650;text-decoration:none}
 .child-tabs a:is(:hover,:focus-visible,[aria-current]) {background:#dcece1}
 .child-tabs a[aria-current] {box-shadow:inset 0 -3px #266449}
+
+/* Beim Umbruch bleibt das aufgeklappte Menü vollständig im Bild. */
+@media screen and (max-width:24rem) {
+  .sitebar .brand {flex-basis:100%}
+  .child-menu-links {left:0;right:auto;min-width:min(13rem,90vw)}
+}
+
+/* Nur Rand und Pfeil bewegen sich. Die Links sind sofort erreichbar. */
+@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  .child-menu > summary {
+    transition:box-shadow 150ms ease-out, border-color 150ms ease-out;
+  }
+  .child-menu[open] > summary {
+    box-shadow:inset 0 0 .65rem #ceefad26, 0 0 .6rem #ceefad2b;
+  }
+  .child-menu > summary::after {
+    transition:transform 180ms cubic-bezier(.2,.7,.25,1), scale 110ms ease-out;
+  }
+  .child-menu > summary:active::after {
+    scale:1.12 .84;
+    transition-duration:180ms,60ms;
+  }
+  .child-tabs a, .child-menu-links a {transition:background-color 120ms ease-out}
+}
+
 .child-page {margin:1.5rem 0 2.5rem;padding:clamp(1rem,3vw,2rem);border:1px solid var(--line);border-radius:1rem;background:white}
 .child-page h3 {margin:1.4rem 0 .45rem;font-size:1.23rem}
 .child-page h4 {margin:0;color:#315b4b}

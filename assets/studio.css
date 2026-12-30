@@ -24,3 +24,14 @@
 .red-flag.check{border-color:#c5d9cd;border-left-color:#467763;background:#f0f7f3;color:#193e31}.red-flag p{margin:.25rem 0 .45rem}.red-flag a{color:inherit;text-underline-offset:.2em}
 .ab-start{border:1px solid #a9c8b7;border-left:4px solid #1f6853;border-radius:.5rem;background:#edf7f0;padding:.75rem .85rem;margin:.5rem 0 .65rem;color:#153a30}
 .ab-start p{margin:.25rem 0 .4rem}.ab-start a{color:inherit;text-underline-offset:.2em}
+
+/* Nur die äußeren Karten der jeweiligen Ansicht werfen einen Schatten. */
+@media screen {
+  :root { --card-shadow: 2px 4px 12px rgba(0, 0, 0, 0.08); }
+  .card, .micro, .searchbox,
+  body:not([data-view]) .chapter,
+  body[data-view] .tx-entry,
+  .abs-overview, .child-page, .pedscalc, .asthma-panel {
+    box-shadow: var(--card-shadow);
+  }
+}
